@@ -75,9 +75,24 @@ mk=(n,a)=>({id:uid(),n,t:a.map(x=>({id:uid(),n:x}))}),K='planner2027';
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 const hadLocal=!!(S&&S.g);
 if(!S||!S.g||S.g.length<4)S={g:[mk('Takviyeler',['D Vitamini','Probiyotik','Omega-3']),mk('Beslenme ve sağlık',['Junk food yok']),mk('Hareket',['Yürüyüş','Stretching']),mk('Mercedes staj hazırlığı',['Konuşma pratiği','SCM vaka çözümü','Tedarik standartları araştırması','Mülakat / Teknik çalışma'])],d:{}};
-const mkv=()=>Array.from({length:13},()=>({id:uid(),t:'',n:'',ok:false,img:''}));
+const mkv=()=>[
+{id:uid(),t:"Mercedes-Benz Türk'te stajyerim.",n:"",ok:false,img:"merci.png"},
+{id:uid(),t:"Yeni ve modern bir eve uygun fiyatla kiraya çıktım.",n:"İşime de yakın olması hayatımı kolaylaştırıyor.",ok:false,img:"HayatPark.avif"},
+{id:uid(),t:"İleri derece split açıyorum ve needle pozunu veriyorum.",n:"",ok:false,img:"needle.jpg"},
+{id:uid(),t:"Oldukça rahat yeten paraya sahibim.",n:"",ok:false,img:"indirpara.png"},
+{id:uid(),t:"Uzun, sağlıklı ve kalın saçlara sahibim.",n:"",ok:false,img:"saçlar.jpg"},
+{id:uid(),t:"Rusça'da akıcıyım.",n:"",ok:false,img:""},
+{id:uid(),t:"Bütün sınavları kolaylıkla geçtim.",n:"",ok:false,img:"passed.jpg"},
+{id:uid(),t:"Ailem sağlıklı ve maddi açıdan refah seviyesi yüksek.",n:"Zengin",ok:false,img:""},
+{id:uid(),t:"Büyük, parlak, pürüzsüz ve dolgun dudaklara sahibim.",n:"My lips are shiny, smooth and full",ok:false,img:""},
+{id:uid(),t:"Çok şık giyimli bir stajyerim, herkes beni seviyor ve hayranlık duyuyor.",n:"",ok:false,img:""},
+{id:uid(),t:"İnsanlar sevgisini hediyelerle gösteriyor ve çokça hediye alıyorum.",n:"",ok:false,img:""},
+{id:uid(),t:"İnce bir bele ve beyaz cilde sahibim.",n:"",ok:false,img:""}
+];
+if(!S.v2){S.v=mkv();S.v2=1}
 S.v=S.v||mkv();S.mf=S.mf||'';
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+save();
 let col='',db=null,AS=null,tm;const dirty=new Set(),sy=t=>{const e=$('#sy');if(e)e.textContent=t},CFG=()=>({g:S.g,v:S.v,mf:S.mf});
 const flush=async()=>{if(!db)return;for(const k of [...dirty]){try{await db.doc(col+'/'+k).set(k=='cfg'?CFG():S.d[k]);dirty.delete(k)}catch(e){sy('⚠️ Buluta yazılamadı')}}if(!dirty.size)sy('☁️ Senkron')};
 const mark=k=>{save();dirty.add(k);clearTimeout(tm);tm=setTimeout(flush,700)};
@@ -94,7 +109,7 @@ g.t.map(k=>ed?`<div class="row"><input class="in" value="${esc(k.n)}" data-a="rn
 const bars=a=>{const mx=Math.max(...a,1),w=300/a.length;return `<svg viewBox="0 0 320 90" width="100%" role="img" aria-label="Günlük Almanca dakikaları">${a.map((v,i)=>`<rect x="${(10+i*w+1).toFixed(1)}" y="${(80-v/mx*70).toFixed(1)}" width="${(w-2).toFixed(1)}" height="${(v/mx*70).toFixed(1)}" rx="2" fill="var(--b2)"/>`).join('')}</svg>`};
 const deCard=(a,l,g)=>{const t=a.reduce((x,y)=>x+y,0),dn=a.filter(v=>v>0).length;return `<div class="c"><h3>Almanca</h3><div class="big">${t} dk</div><p class="mu">${l}: ${dn} gün çalışıldı${dn?', günlük ortalama '+Math.round(t/dn)+' dk':''}</p>${g&&t?bars(a):''}</div>`};
 const F=['😄','🙂','😐','🙁','😢'],mCard=ds=>{const n=F.map((_,i)=>ds.filter(s=>get(s).mo===i).length);return `<div class="c"><h3>Mod dağılımı</h3><div class="mood">${F.map((f,i)=>`<span class="mc">${f}<b>${n[i]}</b></span>`).join('')}</div></div>`};
-function vVis(){return `<h1>Vision board</h1><div class="slides">${S.v.map(v=>`<div class="sl"${v.img?` style="background-image:url(/_blob/${v.img})"`:''}><div class="cap" id="c${v.id}">${esc(v.t||'Dileğini yaz')}${v.ok?' ✓':''}</div></div>`).join('')}</div><div class="grid">${S.v.map((v,i)=>`<div class="c"><div class="row"><button class="ck ${v.ok?'ok':''}" data-a="vx" data-k="${v.id}" aria-label="Gerçekleşti">${v.ok?'✓':''}</button><input class="in" value="${esc(v.t)}" placeholder="Dilek ${i+1}" data-a="vt" data-k="${v.id}" aria-label="Dilek başlığı"></div><input class="in" style="margin-top:8px" value="${esc(v.n)}" placeholder="Not" data-a="vn" data-k="${v.id}" aria-label="Not">${AS?`<label class="add">${v.img?'Fotoğrafı değiştir':'+ Fotoğraf ekle'}<input type="file" accept="image/*" hidden data-a="vp" data-k="${v.id}"></label>${v.img?`<button class="add" data-a="vd" data-k="${v.id}">Kaldır</button>`:''}`:''}</div>`).join('')}</div>`}
+function vVis(){return `<h1>Vision board</h1><div class="slides">${S.v.map(v=>`<div class="sl"${v.img?` style="background-image:url('${encodeURI(v.img)}')"`:''}><div class="cap" id="c${v.id}">${esc(v.t||'Dileğini yaz')}${v.ok?' ✓':''}</div></div>`).join('')}</div><div class="grid">${S.v.map((v,i)=>`<div class="c"><div class="row"><button class="ck ${v.ok?'ok':''}" data-a="vx" data-k="${v.id}" aria-label="Gerçekleşti">${v.ok?'✓':''}</button><input class="in" value="${esc(v.t)}" placeholder="Dilek ${i+1}" data-a="vt" data-k="${v.id}" aria-label="Dilek başlığı"></div><input class="in" style="margin-top:8px" value="${esc(v.n)}" placeholder="Not" data-a="vn" data-k="${v.id}" aria-label="Not">${AS?`<label class="add">${v.img?'Fotoğrafı değiştir':'+ Fotoğraf ekle'}<input type="file" accept="image/*" hidden data-a="vp" data-k="${v.id}"></label>${v.img?`<button class="add" data-a="vd" data-k="${v.id}">Kaldır</button>`:''}`:''}</div>`).join('')}</div>`}
 function vDay(){const d=get(cur),p=Math.round(pct(cur)*100);
 return `<h1>Günlük takip</h1><div class="grid"><div class="c w"><div class="nv"><button data-a="mv" data-s="-1" aria-label="Önceki gün">‹</button><input class="in" type="date" min="${MIN}" max="${MAX}" value="${cur}" data-a="dt"><button data-a="mv" data-s="1" aria-label="Sonraki gün">›</button></div><div class="big">${tl(cur,{day:'numeric',month:'long',year:'numeric',weekday:'long'})}</div><div class="bar"><i style="width:${p}%"></i></div><p class="mu">%${p} tamamlandı</p></div><div class="c"><h3>Bugün modum nasıldı?</h3><div class="mood">${F.map((f,i)=>`<button class="${d.mo===i?'s':''}" data-a="mo" data-i="${i}" aria-label="Ruh hali ${i+1}">${f}</button>`).join('')}</div></div>${S.g.map((g,i)=>card(g,d,i)).join('')}<div class="c"><h3>Almanca</h3><label class="wl">Bugün kaç dakika çalıştın?<input class="in" type="number" min="0" max="1440" step="5" inputmode="numeric" placeholder="dk" value="${esc(d.m)}" data-a="m"></label><div class="nv" style="margin:10px 0 0"><button data-a="dm" data-s="15">+15 dk</button><button data-a="dm" data-s="30">+30 dk</button></div></div><div class="c"><h3>Bugün ne için minnettarım?</h3><textarea class="in" rows="4" data-a="gr" placeholder="Bugün için minnettar olduğun şeyler...">${esc(d.gr)}</textarea></div><div class="c"><h3>Günün notu</h3><textarea class="in" rows="5" data-a="n" placeholder="Bugün nasıl geçti?">${esc(d.n)}</textarea></div><div class="c w"><h3>Manifest köşem</h3><textarea class="in" rows="3" data-a="mf" placeholder="Niyetlerini ve olmasını istediklerini şimdiki zamanda yaz.">${esc(S.mf)}</textarea></div></div>`}
 function vWeek(){const m=add(cur,-((pd(cur).getDay()+6)%7)),ds=[0,1,2,3,4,5,6].map(i=>add(m,i)),T=all(),
