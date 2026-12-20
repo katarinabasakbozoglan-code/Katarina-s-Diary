@@ -79,17 +79,17 @@ const mkv=()=>[
 {id:uid(),t:"Mercedes-Benz Türk'te stajyerim.",n:"",ok:false,img:"merci.png"},
 {id:uid(),t:"Yeni ve modern bir eve uygun fiyatla kiraya çıktım.",n:"İşime de yakın olması hayatımı kolaylaştırıyor.",ok:false,img:"HayatPark.avif"},
 {id:uid(),t:"İleri derece split açıyorum ve needle pozunu veriyorum.",n:"",ok:false,img:"needle.jpg"},
-{id:uid(),t:"Oldukça rahat yeten paraya sahibim.",n:"",ok:false,img:"indirpara.png"},
+{id:uid(),t:"Oldukça rahat yeten paraya sahibim.",n:"",ok:false,img:"para2.jpg"},
 {id:uid(),t:"Uzun, sağlıklı ve kalın saçlara sahibim.",n:"",ok:false,img:"saçlar.jpg"},
-{id:uid(),t:"Rusça'da akıcıyım.",n:"",ok:false,img:""},
+{id:uid(),t:"Rusça'da akıcıyım.",n:"",ok:false,img:"akıcırusca.jpg"},
 {id:uid(),t:"Bütün sınavları kolaylıkla geçtim.",n:"",ok:false,img:"passed.jpg"},
-{id:uid(),t:"Ailem sağlıklı ve maddi açıdan refah seviyesi yüksek.",n:"Zengin",ok:false,img:""},
-{id:uid(),t:"Büyük, parlak, pürüzsüz ve dolgun dudaklara sahibim.",n:"My lips are shiny, smooth and full",ok:false,img:""},
-{id:uid(),t:"Çok şık giyimli bir stajyerim, herkes beni seviyor ve hayranlık duyuyor.",n:"",ok:false,img:""},
-{id:uid(),t:"İnsanlar sevgisini hediyelerle gösteriyor ve çokça hediye alıyorum.",n:"",ok:false,img:""},
-{id:uid(),t:"İnce bir bele ve beyaz cilde sahibim.",n:"",ok:false,img:""}
+{id:uid(),t:"Ailem sağlıklı ve maddi açıdan refah seviyesi yüksek.",n:"Zengin",ok:false,img:"saglık.png"},
+{id:uid(),t:"Büyük, parlak, pürüzsüz ve dolgun dudaklara sahibim.",n:"My lips are shiny, smooth and full",ok:false,img:"dudakjpg.jpg"},
+{id:uid(),t:"Çok şık giyimli bir stajyerim, herkes beni seviyor ve hayranlık duyuyor.",n:"",ok:false,img:"sıkgiyim.jpg"},
+{id:uid(),t:"İnsanlar sevgisini hediyelerle gösteriyor ve çokça hediye alıyorum.",n:"",ok:false,img:"hediyelerim.jpeg"},
+{id:uid(),t:"İnce bir bele ve beyaz cilde sahibim.",n:"",ok:false,img:"incebel.jpg"}
 ];
-if(!S.v2){S.v=mkv();S.v2=1}
+if(!S.v3){S.v=mkv();S.v3=1}
 S.v=S.v||mkv();S.mf=S.mf||'';
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 save();
