@@ -89,7 +89,7 @@ const mkv=()=>[
 {id:uid(),t:"İnsanlar sevgisini hediyelerle gösteriyor ve çokça hediye alıyorum.",n:"",ok:false,img:"hediyelerim.jpeg"},
 {id:uid(),t:"İnce bir bele ve beyaz cilde sahibim.",n:"",ok:false,img:"incebel.jpg"}
 ];
-if(!S.v3){S.v=mkv();S.v3=1}
+if(!S.v4){S.v=mkv();S.v4=1}
 S.v=S.v||mkv();S.mf=S.mf||'';
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 save();
