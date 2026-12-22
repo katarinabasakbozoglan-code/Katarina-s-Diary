@@ -61,12 +61,12 @@ button.row:hover{background:var(--sf)}
 .sl{flex:0 0 min(78%,300px);aspect-ratio:4/5;border-radius:24px;scroll-snap-align:start;background:linear-gradient(160deg,var(--sf),var(--b2)) center/cover;display:flex;align-items:flex-end;overflow:hidden}
 .cap{width:100%;padding:40px 16px 14px;color:#fff;font-weight:800;font-size:17px;background:linear-gradient(transparent,#0009)}
 .wm{position:absolute;right:28px;top:50%;transform:translateY(-52%) rotate(-6deg);font-family:"Great Vibes",cursive;font-size:clamp(54px,7vw,92px);color:var(--bd);opacity:.22;pointer-events:none;user-select:none;letter-spacing:1px;z-index:0;filter:blur(.3px)}
-.mood-card{padding-bottom:34px}
-.roses{position:absolute;left:14px;bottom:10px;display:flex;gap:4px;font-size:13px;opacity:.75;pointer-events:none;user-select:none;filter:hue-rotate(-10deg) saturate(1.1)}
+.mood-card{overflow:visible;padding-bottom:38px}
+.rose-bouquet{position:absolute;left:-14px;bottom:-14px;width:118px;height:118px;pointer-events:none;user-select:none;z-index:2;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--bd);outline-offset:2px}
 .ov{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9;padding:16px}
 .ov .c{width:min(520px,100%)}
-@media(max-width:760px){nav{top:auto;width:auto;right:0;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--ln);overflow:visible}nav b,nav .sp,#sy,.sg{display:none}nav button{flex:1;text-align:center;padding:10px 0;font-size:11px;white-space:nowrap}main{margin:0;padding:16px 14px 90px}h1{font-size:24px}.wm{font-size:48px;right:14px;opacity:.16}}
+@media(max-width:760px){nav{top:auto;width:auto;right:0;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--ln);overflow:visible}nav b,nav .sp,#sy,.sg{display:none}nav button{flex:1;text-align:center;padding:10px 0;font-size:11px;white-space:nowrap}main{margin:0;padding:16px 14px 90px}h1{font-size:24px}.wm{font-size:48px;right:14px;opacity:.16}.rose-bouquet{width:92px;height:92px;left:-10px;bottom:-10px}}
 </style></head><body>
 <nav><b>Planner 2027</b>
 <button data-a="pg" data-p="day">☀️ Günlük</button><button data-a="pg" data-p="wk">📅 Haftalık</button><button data-a="pg" data-p="mo">📊 Aylık</button><button data-a="pg" data-p="cal">🗓️ Takvim</button><button data-a="pg" data-p="vb">🌸 Vizyon</button>
@@ -119,9 +119,33 @@ g.t.map(k=>ed?`<div class="row"><input class="in" value="${esc(k.n)}" data-a="rn
 const bars=a=>{const mx=Math.max(...a,1),w=300/a.length;return `<svg viewBox="0 0 320 90" width="100%" role="img" aria-label="Günlük Almanca dakikaları">${a.map((v,i)=>`<rect x="${(10+i*w+1).toFixed(1)}" y="${(80-v/mx*70).toFixed(1)}" width="${(w-2).toFixed(1)}" height="${(v/mx*70).toFixed(1)}" rx="2" fill="var(--b2)"/>`).join('')}</svg>`};
 const deCard=(a,l,g)=>{const t=a.reduce((x,y)=>x+y,0),dn=a.filter(v=>v>0).length;return `<div class="c"><h3>Almanca</h3><div class="big">${t} dk</div><p class="mu">${l}: ${dn} gün çalışıldı${dn?', günlük ortalama '+Math.round(t/dn)+' dk':''}</p>${g&&t?bars(a):''}</div>`};
 const F=['😄','🙂','😐','🙁','😢'],mCard=ds=>{const n=F.map((_,i)=>ds.filter(s=>get(s).mo===i).length);return `<div class="c"><h3>Mod dağılımı</h3><div class="mood">${F.map((f,i)=>`<span class="mc">${f}<b>${n[i]}</b></span>`).join('')}</div></div>`};
+const ROSE_SVG=`<svg class="rose-bouquet" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M22 92C10 80 8 62 18 52C26 62 28 76 22 92Z" fill="#4f6d52"/>
+<path d="M36 98C48 106 66 106 76 96C64 88 50 86 36 98Z" fill="#446148"/>
+<path d="M46 86C56 76 74 74 86 80C76 92 60 94 46 86Z" fill="#5c7d60"/>
+<path d="M18 68C6 60 4 46 12 36C20 46 22 58 18 68Z" fill="#5c7d60"/>
+<g transform="translate(26 70)">
+  <circle cx="0" cy="0" r="20" fill="#d45d82"/>
+  <circle cx="0" cy="0" r="15" fill="#e584a1"/>
+  <path d="M-9-4c2-8 14-9 17-1 2 7-5 13-12 10-5-2-7-7-5-11 2-4 7-5 10-2 2 2 2 6-1 8-2 1-5 1-6-1" stroke="#fff0f4" stroke-width="2" stroke-linecap="round" fill="none" opacity=".75"/>
+</g>
+<g transform="translate(56 84)">
+  <circle cx="0" cy="0" r="16" fill="#c94b72"/>
+  <circle cx="0" cy="0" r="11.5" fill="#ea90ab"/>
+  <path d="M-6-3c2-6 10-6 12-1 2 5-3 9-8 7-4-2-5-5-3-8 1-3 5-3 7-1" stroke="#fff0f4" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".78"/>
+</g>
+<g transform="translate(30 42)">
+  <circle cx="0" cy="0" r="13" fill="#be3f68"/>
+  <circle cx="0" cy="0" r="9.5" fill="#f0a3b9"/>
+  <path d="M-5-2c1-5 8-5 9-1 1 4-3 7-6 6-3-1-4-4-2-6" stroke="#fff5f8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".82"/>
+</g>
+<circle cx="78" cy="86" r="4" fill="#f7c6d4" opacity=".9"/>
+<circle cx="46" cy="40" r="3" fill="#f7c6d4" opacity=".85"/>
+<circle cx="14" cy="48" r="2.8" fill="#f9d8e2" opacity=".9"/>
+</svg>`;
 function vVis(){return `<h1>Vision board</h1><div class="slides">${S.v.map(v=>`<div class="sl"${v.img?` style="background-image:url('${encodeURI(v.img)}')"`:''}><div class="cap" id="c${v.id}">${esc(v.t||'Dileğini yaz')}${v.ok?' ✓':''}</div></div>`).join('')}</div><div class="grid">${S.v.map((v,i)=>`<div class="c"><div class="row"><button class="ck ${v.ok?'ok':''}" data-a="vx" data-k="${v.id}" aria-label="Gerçekleşti">${v.ok?'✓':''}</button><input class="in" value="${esc(v.t)}" placeholder="Dilek ${i+1}" data-a="vt" data-k="${v.id}" aria-label="Dilek başlığı"></div><input class="in" style="margin-top:8px" value="${esc(v.n)}" placeholder="Not" data-a="vn" data-k="${v.id}" aria-label="Not">${AS?`<label class="add">${v.img?'Fotoğrafı değiştir':'+ Fotoğraf ekle'}<input type="file" accept="image/*" hidden data-a="vp" data-k="${v.id}"></label>${v.img?`<button class="add" data-a="vd" data-k="${v.id}">Kaldır</button>`:''}`:''}</div>`).join('')}</div>`}
 function vDay(){const d=get(cur),p=Math.round(pct(cur)*100);
-return `<h1>Günlük takip</h1><div class="grid"><div class="c w"><span class="wm" aria-hidden="true">Katarina</span><div class="nv"><button data-a="mv" data-s="-1" aria-label="Önceki gün">‹</button><input class="in" type="date" min="${MIN}" max="${MAX}" value="${cur}" data-a="dt"><button data-a="mv" data-s="1" aria-label="Sonraki gün">›</button></div><div class="big">${tl(cur,{day:'numeric',month:'long',year:'numeric',weekday:'long'})}</div><div class="bar"><i style="width:${p}%"></i></div><p class="mu">%${p} tamamlandı</p></div><div class="c mood-card"><h3>Bugün modum nasıldı?</h3><div class="mood">${F.map((f,i)=>`<button class="${d.mo===i?'s':''}" data-a="mo" data-i="${i}" aria-label="Ruh hali ${i+1}">${f}</button>`).join('')}</div><div class="roses" aria-hidden="true">🌷🌹🌷🌹🌷</div></div>${S.g.map((g,i)=>card(g,d,i)).join('')}<div class="c"><h3>Almanca</h3><label class="wl">Bugün kaç dakika çalıştın?<input class="in" type="number" min="0" max="1440" step="5" inputmode="numeric" placeholder="dk" value="${esc(d.m)}" data-a="m"></label><div class="nv" style="margin:10px 0 0"><button data-a="dm" data-s="15">+15 dk</button><button data-a="dm" data-s="30">+30 dk</button></div></div><div class="c"><h3>Bugün ne için minnettarım?</h3><textarea class="in" rows="4" data-a="gr" placeholder="Bugün için minnettar olduğun şeyler...">${esc(d.gr)}</textarea></div><div class="c"><h3>Günün notu</h3><textarea class="in" rows="5" data-a="n" placeholder="Bugün nasıl geçti?">${esc(d.n)}</textarea></div></div>`}
+return `<h1>Günlük takip</h1><div class="grid"><div class="c w"><span class="wm" aria-hidden="true">Katarina</span><div class="nv"><button data-a="mv" data-s="-1" aria-label="Önceki gün">‹</button><input class="in" type="date" min="${MIN}" max="${MAX}" value="${cur}" data-a="dt"><button data-a="mv" data-s="1" aria-label="Sonraki gün">›</button></div><div class="big">${tl(cur,{day:'numeric',month:'long',year:'numeric',weekday:'long'})}</div><div class="bar"><i style="width:${p}%"></i></div><p class="mu">%${p} tamamlandı</p></div><div class="c mood-card"><h3>Bugün modum nasıldı?</h3><div class="mood">${F.map((f,i)=>`<button class="${d.mo===i?'s':''}" data-a="mo" data-i="${i}" aria-label="Ruh hali ${i+1}">${f}</button>`).join('')}</div>${ROSE_SVG}</div>${S.g.map((g,i)=>card(g,d,i)).join('')}<div class="c"><h3>Almanca</h3><label class="wl">Bugün kaç dakika çalıştın?<input class="in" type="number" min="0" max="1440" step="5" inputmode="numeric" placeholder="dk" value="${esc(d.m)}" data-a="m"></label><div class="nv" style="margin:10px 0 0"><button data-a="dm" data-s="15">+15 dk</button><button data-a="dm" data-s="30">+30 dk</button></div></div><div class="c"><h3>Bugün ne için minnettarım?</h3><textarea class="in" rows="4" data-a="gr" placeholder="Bugün için minnettar olduğun şeyler...">${esc(d.gr)}</textarea></div><div class="c"><h3>Günün notu</h3><textarea class="in" rows="5" data-a="n" placeholder="Bugün nasıl geçti?">${esc(d.n)}</textarea></div></div>`}
 function vWeek(){const m=add(cur,-((pd(cur).getDay()+6)%7)),ds=[0,1,2,3,4,5,6].map(i=>add(m,i)),T=all(),
 vs=ds.filter(inR),nd=vs.length||1,gm=vs.map(s=>+get(s).m||0),cnt=k=>vs.filter(s=>get(s).x[k.id]).length,tot=Math.round(vs.reduce((a,s)=>a+pct(s),0)/nd*100),
 M=S.g[3],ms=M.t.reduce((a,k)=>a+cnt(k),0);
