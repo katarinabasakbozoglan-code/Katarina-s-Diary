@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8"><title>Planner 2027</title>
 <meta name="claude:search" content="2027 günlük takip ve hedef planlayıcı. Günlük alışkanlıkları işaretleme, kilo girişi, günün notu, haftalık ve aylık istatistikler ile yıllık takvim. Pudra pembe ve bordo tonlarında, sol menülü bento kart tasarımı. Günlük ruh hali yüzleri, minnettarlık notu ve fotoğraf slaytlı vision board. Almanca çalışma süresini dakika olarak kaydetme. 20 Aralık 2026 itibarıyla kullanılabilir. Habit tracker veya student planner olarak da bilinir.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#fbeef1;--cd:#fff8fa;--bd:#7b1e3a;--b2:#a8405d;--sf:#f4d9e1;--tx:#3b1422;--mu:#8c5b6a;--ln:#ecc9d4;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d0c13;--cd:#2a1119;--bd:#e58aa5;--b2:#c85a7b;--sf:#3d1925;--tx:#f8e4ea;--mu:#c79aa8;--ln:#4a2230;--on:#2a1119;color-scheme:dark}}
@@ -24,7 +24,7 @@ nav .sp{flex:1}
 main{margin-left:214px;padding:28px}
 h1{margin:0 0 18px;font-size:28px;font-weight:800;color:var(--bd)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.c{background:var(--cd);border:1px solid var(--ln);border-radius:24px;padding:18px}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:24px;padding:18px;position:relative;overflow:hidden}
 .w{grid-column:1/-1}
 .c h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:15px;font-weight:800;color:var(--bd)}
 .ed{font-size:13px;font-weight:600;color:var(--mu)}
@@ -37,14 +37,14 @@ button.row:hover{background:var(--sf)}
 .wl{display:block;margin-top:10px;font-weight:600;color:var(--mu);font-size:13px}
 .wl .in{margin-top:4px}
 .add{margin:6px;font-weight:600;color:var(--bd)}
-.bar{height:9px;border-radius:9px;background:var(--sf);overflow:hidden}
+.bar{height:9px;border-radius:9px;background:var(--sf);overflow:hidden;position:relative;z-index:1}
 .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--b2),var(--bd))}
-.nv{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.nv{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;position:relative;z-index:1}
 .nv button{background:var(--bd);color:var(--on);border-radius:12px;padding:8px 16px;font-weight:600}
 .nv .in{width:auto}
-.big{font-size:24px;font-weight:800;margin:2px 0 10px;text-transform:capitalize}
+.big{font-size:24px;font-weight:800;margin:2px 0 10px;text-transform:capitalize;position:relative;z-index:1}
 .nv .big{margin:0 0 0 6px}
-.mu{color:var(--mu);margin:8px 0 0}
+.mu{color:var(--mu);margin:8px 0 0;position:relative;z-index:1}
 .st{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:12px 0 5px}
 .st b{font-weight:600;color:var(--mu);white-space:nowrap}
 .strip,.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
@@ -54,16 +54,19 @@ button.row:hover{background:var(--sf)}
 .dc.h{color:var(--on)}
 .dc.s{outline:2px solid var(--bd);outline-offset:1px}
 .dc:disabled{opacity:.3;cursor:default}
-.mood{display:flex;justify-content:space-between;gap:4px}.mood button{font-size:28px;width:48px;height:48px;border-radius:50%;opacity:.5}.mood .s{opacity:1;background:var(--sf);outline:2px solid var(--bd)}
+.mood{display:flex;justify-content:space-between;gap:4px;position:relative;z-index:1}.mood button{font-size:28px;width:48px;height:48px;border-radius:50%;opacity:.5}.mood .s{opacity:1;background:var(--sf);outline:2px solid var(--bd)}
 .mc{text-align:center;font-size:26px;line-height:1.2}.mc b{display:block;font-size:14px;color:var(--mu)}
 .ck.ok{background:var(--bd);border-color:var(--bd)}label.add{cursor:pointer;display:inline-block}
 .slides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:16px;padding-bottom:6px}
 .sl{flex:0 0 min(78%,300px);aspect-ratio:4/5;border-radius:24px;scroll-snap-align:start;background:linear-gradient(160deg,var(--sf),var(--b2)) center/cover;display:flex;align-items:flex-end;overflow:hidden}
 .cap{width:100%;padding:40px 16px 14px;color:#fff;font-weight:800;font-size:17px;background:linear-gradient(transparent,#0009)}
+.wm{position:absolute;right:28px;top:50%;transform:translateY(-52%) rotate(-6deg);font-family:"Great Vibes",cursive;font-size:clamp(54px,7vw,92px);color:var(--bd);opacity:.22;pointer-events:none;user-select:none;letter-spacing:1px;z-index:0;filter:blur(.3px)}
+.mood-card{padding-bottom:34px}
+.roses{position:absolute;left:14px;bottom:10px;display:flex;gap:4px;font-size:13px;opacity:.75;pointer-events:none;user-select:none;filter:hue-rotate(-10deg) saturate(1.1)}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--bd);outline-offset:2px}
 .ov{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9;padding:16px}
 .ov .c{width:min(520px,100%)}
-@media(max-width:760px){nav{top:auto;width:auto;right:0;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--ln);overflow:visible}nav b,nav .sp,#sy,.sg{display:none}nav button{flex:1;text-align:center;padding:10px 0;font-size:11px;white-space:nowrap}main{margin:0;padding:16px 14px 90px}h1{font-size:24px}}
+@media(max-width:760px){nav{top:auto;width:auto;right:0;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--ln);overflow:visible}nav b,nav .sp,#sy,.sg{display:none}nav button{flex:1;text-align:center;padding:10px 0;font-size:11px;white-space:nowrap}main{margin:0;padding:16px 14px 90px}h1{font-size:24px}.wm{font-size:48px;right:14px;opacity:.16}}
 </style></head><body>
 <nav><b>Planner 2027</b>
 <button data-a="pg" data-p="day">☀️ Günlük</button><button data-a="pg" data-p="wk">📅 Haftalık</button><button data-a="pg" data-p="mo">📊 Aylık</button><button data-a="pg" data-p="cal">🗓️ Takvim</button><button data-a="pg" data-p="vb">🌸 Vizyon</button>
@@ -80,7 +83,8 @@ tl=(s,o)=>pd(s).toLocaleDateString('tr-TR',o),
 mk=(n,a)=>({id:uid(),n,t:a.map(x=>({id:uid(),n:x}))}),K='planner2027';
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 const hadLocal=!!(S&&S.g);
-if(!S||!S.g||S.g.length<4)S={g:[mk('Takviyeler',['D Vitamini','Probiyotik','Omega-3']),mk('Beslenme ve sağlık',['Junk food yok']),mk('Hareket',['Yürüyüş','Stretching']),mk('Mercedes staj hazırlığı',['Konuşma pratiği','SCM vaka çözümü','Tedarik standartları araştırması','Mülakat / Teknik çalışma'])],d:{}};
+if(!S||!S.g||S.g.length<4)S={g:[mk('Takviyeler',['D Vitamini','Probiyotik','Omega-3','Serum \\ Krem']),mk('Beslenme ve sağlık',['Junk food yok']),mk('Hareket',['Yürüyüş','Stretching']),mk('Mercedes staj hazırlığı',['Konuşma pratiği','SCM vaka çözümü','Tedarik standartları araştırması','Mülakat / Teknik çalışma'])],d:{}};
+if(!S.g0v2){if(!S.g[0].t.some(k=>k.n.toLowerCase().includes('serum')))S.g[0].t.push({id:uid(),n:'Serum \\ Krem'});S.g0v2=1}
 const mkv=()=>[
 {id:uid(),t:"Mercedes-Benz Türk'te stajyerim.",n:"Duran Sallabaş'ın en başarılı stajyeriyim!",ok:false,img:"merci.png"},
 {id:uid(),t:"Yeni ve modern bir eve uygun fiyatla kiraya çıktım.",n:"İşime de yakın olması hayatımı kolaylaştırıyor.",ok:false,img:"HayatPark.avif"},
@@ -117,7 +121,7 @@ const deCard=(a,l,g)=>{const t=a.reduce((x,y)=>x+y,0),dn=a.filter(v=>v>0).length
 const F=['😄','🙂','😐','🙁','😢'],mCard=ds=>{const n=F.map((_,i)=>ds.filter(s=>get(s).mo===i).length);return `<div class="c"><h3>Mod dağılımı</h3><div class="mood">${F.map((f,i)=>`<span class="mc">${f}<b>${n[i]}</b></span>`).join('')}</div></div>`};
 function vVis(){return `<h1>Vision board</h1><div class="slides">${S.v.map(v=>`<div class="sl"${v.img?` style="background-image:url('${encodeURI(v.img)}')"`:''}><div class="cap" id="c${v.id}">${esc(v.t||'Dileğini yaz')}${v.ok?' ✓':''}</div></div>`).join('')}</div><div class="grid">${S.v.map((v,i)=>`<div class="c"><div class="row"><button class="ck ${v.ok?'ok':''}" data-a="vx" data-k="${v.id}" aria-label="Gerçekleşti">${v.ok?'✓':''}</button><input class="in" value="${esc(v.t)}" placeholder="Dilek ${i+1}" data-a="vt" data-k="${v.id}" aria-label="Dilek başlığı"></div><input class="in" style="margin-top:8px" value="${esc(v.n)}" placeholder="Not" data-a="vn" data-k="${v.id}" aria-label="Not">${AS?`<label class="add">${v.img?'Fotoğrafı değiştir':'+ Fotoğraf ekle'}<input type="file" accept="image/*" hidden data-a="vp" data-k="${v.id}"></label>${v.img?`<button class="add" data-a="vd" data-k="${v.id}">Kaldır</button>`:''}`:''}</div>`).join('')}</div>`}
 function vDay(){const d=get(cur),p=Math.round(pct(cur)*100);
-return `<h1>Günlük takip</h1><div class="grid"><div class="c w"><div class="nv"><button data-a="mv" data-s="-1" aria-label="Önceki gün">‹</button><input class="in" type="date" min="${MIN}" max="${MAX}" value="${cur}" data-a="dt"><button data-a="mv" data-s="1" aria-label="Sonraki gün">›</button></div><div class="big">${tl(cur,{day:'numeric',month:'long',year:'numeric',weekday:'long'})}</div><div class="bar"><i style="width:${p}%"></i></div><p class="mu">%${p} tamamlandı</p></div><div class="c"><h3>Bugün modum nasıldı?</h3><div class="mood">${F.map((f,i)=>`<button class="${d.mo===i?'s':''}" data-a="mo" data-i="${i}" aria-label="Ruh hali ${i+1}">${f}</button>`).join('')}</div></div>${S.g.map((g,i)=>card(g,d,i)).join('')}<div class="c"><h3>Almanca</h3><label class="wl">Bugün kaç dakika çalıştın?<input class="in" type="number" min="0" max="1440" step="5" inputmode="numeric" placeholder="dk" value="${esc(d.m)}" data-a="m"></label><div class="nv" style="margin:10px 0 0"><button data-a="dm" data-s="15">+15 dk</button><button data-a="dm" data-s="30">+30 dk</button></div></div><div class="c"><h3>Bugün ne için minnettarım?</h3><textarea class="in" rows="4" data-a="gr" placeholder="Bugün için minnettar olduğun şeyler...">${esc(d.gr)}</textarea></div><div class="c"><h3>Günün notu</h3><textarea class="in" rows="5" data-a="n" placeholder="Bugün nasıl geçti?">${esc(d.n)}</textarea></div></div>`}
+return `<h1>Günlük takip</h1><div class="grid"><div class="c w"><span class="wm" aria-hidden="true">Katarina</span><div class="nv"><button data-a="mv" data-s="-1" aria-label="Önceki gün">‹</button><input class="in" type="date" min="${MIN}" max="${MAX}" value="${cur}" data-a="dt"><button data-a="mv" data-s="1" aria-label="Sonraki gün">›</button></div><div class="big">${tl(cur,{day:'numeric',month:'long',year:'numeric',weekday:'long'})}</div><div class="bar"><i style="width:${p}%"></i></div><p class="mu">%${p} tamamlandı</p></div><div class="c mood-card"><h3>Bugün modum nasıldı?</h3><div class="mood">${F.map((f,i)=>`<button class="${d.mo===i?'s':''}" data-a="mo" data-i="${i}" aria-label="Ruh hali ${i+1}">${f}</button>`).join('')}</div><div class="roses" aria-hidden="true">🌷🌹🌷🌹🌷</div></div>${S.g.map((g,i)=>card(g,d,i)).join('')}<div class="c"><h3>Almanca</h3><label class="wl">Bugün kaç dakika çalıştın?<input class="in" type="number" min="0" max="1440" step="5" inputmode="numeric" placeholder="dk" value="${esc(d.m)}" data-a="m"></label><div class="nv" style="margin:10px 0 0"><button data-a="dm" data-s="15">+15 dk</button><button data-a="dm" data-s="30">+30 dk</button></div></div><div class="c"><h3>Bugün ne için minnettarım?</h3><textarea class="in" rows="4" data-a="gr" placeholder="Bugün için minnettar olduğun şeyler...">${esc(d.gr)}</textarea></div><div class="c"><h3>Günün notu</h3><textarea class="in" rows="5" data-a="n" placeholder="Bugün nasıl geçti?">${esc(d.n)}</textarea></div></div>`}
 function vWeek(){const m=add(cur,-((pd(cur).getDay()+6)%7)),ds=[0,1,2,3,4,5,6].map(i=>add(m,i)),T=all(),
 vs=ds.filter(inR),nd=vs.length||1,gm=vs.map(s=>+get(s).m||0),cnt=k=>vs.filter(s=>get(s).x[k.id]).length,tot=Math.round(vs.reduce((a,s)=>a+pct(s),0)/nd*100),
 M=S.g[3],ms=M.t.reduce((a,k)=>a+cnt(k),0);
